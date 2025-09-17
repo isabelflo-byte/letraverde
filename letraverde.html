@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Letra Verde — Papel germinable y soluciones eco</title>
+  <meta name="description" content="Letra Verde: papel biodegradable con semillas para reforestar, educación ambiental y productos ecológicos."/>
+  <style>
+    :root{
+      --green-600:#2e7d32;
+      --green-500:#39a05b;
+      --green-200:#daf6de;
+      --accent:#5dd39a;
+      --bg:#f7fbf7;
+      --card:#ffffff;
+      --muted:#66717a;
+      --glass: rgba(255,255,255,0.6);
+      --maxw:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f0faf3 0%, #f7fbf7 100%);
+      color:#0f1720;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+      border-bottom:1px solid rgba(6, 95, 70, 0.06);
+    }
+    .nav-inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 18px;
+    }
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      text-decoration:none;
+      color:var(--green-600);
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg,var(--green-500),#56c68b);
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow: 0 6px 18px rgba(40,90,50,0.12);
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:14px;
+      font-weight:600;
+      font-size:15px;
+    }
+    .cta{
+      background:var(--green-600);
+      color:white;
+      padding:8px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 6px 16px rgba(46,125,50,0.12);
+      transition: transform .14s ease;
+    }
+    .cta:hover{transform:translateY(-3px)}
+    main{max-width:var(--maxw); margin:28px auto; padding:0 18px;}
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      padding:32px;
+      border-radius:var(--radius);
+      box-shadow: 0 10px 30px rgba(13,35,20,0.06);
+      border:1px solid rgba(10,60,30,0.04);
+    }
+    h1{font-size:32px; margin:0 0 8px 0; color: #0b3b22}
+    p.lead{margin:0 0 18px 0; color:var(--muted)}
+    .badges{display:flex; gap:10px; margin-top:6px; flex-wrap:wrap}
+    .badge{background:var(--green-200); color:var(--green-600); padding:8px 10px; border-radius:999px; font-weight:700; font-size:13px}
+    .hero-visual{
+      display:grid;
+      gap:12px;
+      align-items:center;
+      justify-items:center;
+      padding:10px;
+    }
+    .mock{
+      width:100%;
+      max-width:380px;
+      aspect-ratio: 3 / 4;
+      border-radius:12px;
+      background: linear-gradient(180deg,#fff,#f3fff6);
+      display:flex;
+      flex-direction:column;
+      padding:18px;
+      align-items:flex-start;
+      justify-content:space-between;
+      border:1px solid rgba(10,60,30,0.05);
+    }
+    .mock h3{margin:0;color:var(--green-600)}
+    .mock .meta{font-size:13px;color:var(--muted)}
+    /* Grid sections */
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-top:22px}
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 6px 18px rgba(10,20,12,0.04);
+      border:1px solid rgba(10,60,30,0.03);
+    }
+    h2{font-size:22px; margin:0 0 12px 0; color:#0b3b22}
+    .small{font-size:14px;color:var(--muted)}
+    ul{padding-left:18px}
+    /* products */
+    .products{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+    .product{
+      display:flex; gap:12px; align-items:flex-start;
+      border-radius:10px; padding:12px; background:linear-gradient(180deg,#fff,#fbfff9); border:1px solid rgba(8,80,40,0.03)
+    }
+    .p-thumb{width:78px;height:78px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:white;background:linear-gradient(135deg,var(--green-500),#64d087);flex-shrink:0}
+    .process{display:flex; gap:12px; flex-direction:column}
+    .process .step{display:flex; gap:12px; align-items:flex-start}
+    .step .num{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:white;font-weight:800}
+    .impact{display:flex;gap:12px;flex-wrap:wrap}
+    .impact .tile{min-width:180px;flex:1;background:linear-gradient(180deg,#fff,#f9fff7); padding:12px;border-radius:10px;border:1px solid rgba(8,80,40,0.03)}
+    /* gallery */
+    .gallery{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
+    .photo{min-height:120px;border-radius:10px;background:linear-gradient(135deg,#e7ffe9,#f7fff9);display:grid;place-items:center;color:var(--green-600);font-weight:700}
+    /* contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 360px; gap:18px}
+    .contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfff9);border:1px solid rgba(8,80,40,0.03)}
+    form label{display:block;font-weight:700;margin-bottom:6px;color:#09361f}
+    input, textarea{
+      width:100%; padding:10px;border-radius:8px;border:1px solid #dfeee0;background:rgba(245,251,246,0.9);font-size:14px;color:#0f1720;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .btn{
+      display:inline-block;background:var(--green-600);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:800;border:none;cursor:pointer;
+      margin-top:10px;
+    }
+    footer{margin-top:28px;padding:28px 18px;background:linear-gradient(180deg,#f2faf3,#eef9ef);border-top:1px solid rgba(10,60,30,0.03)}
+    .footer-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .muted{color:var(--muted)}
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; }
+      .grid-3{grid-template-columns:1fr}
+      .products{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      nav a{display:none}
+      .cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#inicio" aria-label="Letra Verde">
+        <div class="logo" aria-hidden="true">LV</div>
+        <div>
+          <div style="font-weight:800;color:#09361f">Letra Verde</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">Papel germinable • Materiales eco</div>
+        </div>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <a href="#productos">Productos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#contacto">Contacto</a>
+        <a class="cta" href="#contacto">Contáctanos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-card" role="region" aria-labelledby="h1">
+        <h1 id="h1">Letra Verde — papel biodegradable con semillas</h1>
+        <p class="lead">Transformamos papel usado en hojas germinables: escribe, regala, imprime y luego siembra para que nazcan plantas. Productos para colegios, empresas, eventos y campañas publicitarias sostenibles.</p>
+
+        <div class="badges" aria-hidden="true">
+          <div class="badge">Ecológico</div>
+          <div class="badge">Educativo</div>
+          <div class="badge">Personalizable</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <a class="btn" href="#productos">Ver productos</a>
+          <a class="btn" style="background:transparent;color:var(--green-600);border:1px solid rgba(10,60,30,0.07);" href="#proceso">Cómo lo hacemos</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          <strong>Contacto:</strong> letraverd3@gmail.com • +57 312 7310992
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock" role="img" aria-label="Muestra de producto: hoja germinable">
+          <div>
+            <h3>Hoja germinable — Letra Verde</h3>
+            <div class="meta">Tamaño carta • semillas de fresa y manzanilla • apta para impresión</div>
+          </div>
+          <div style="width:100%;display:flex;gap:8px;align-items:center;justify-content:space-between">
+            <div style="font-size:13px;color:var(--muted)">Producción artesanal y pruebas de germinación</div>
+            <div style="background:rgba(0,0,0,0.06);padding:6px 10px;border-radius:10px;font-weight:800;color:var(--green-600)">100% natural</div>
+          </div>
+        </div>
+
+        <div style="width:100%;max-width:380px">
+          <div class="card small">
+            <h3 style="margin-top:0">Nuestra misión</h3>
+            <p class="small">Producir y comercializar papel biodegradable con semillas, promoviendo reforestación, reducción de residuos y educación ambiental.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" style="margin-top:6px">
+      <h2>Productos y servicios</h2>
+      <p class="small">Ofrecemos una línea pensada para educación, empresas y eventos sociales.</p>
+
+      <div class="products" aria-labelledby="productos">
+        <div class="product" role="article">
+          <div class="p-thumb">H</div>
+          <div>
+            <strong>Hojas germinables (paquete 100)</strong>
+            <div class="small">Hojas tamaño carta u oficio, aptas para escritura e impresión. Luego se siembran.</div>
+          </div>
+        </div>
+
+        <div class="product" role="article">
+          <div class="p-thumb">C</div>
+          <div>
+            <strong>Cuadernos y libretas ecológicas</strong>
+            <div class="small">Portadas y hojas con semillas — ideal para instituciones educativas y regalos empresariales.</div>
+          </div>
+        </div>
+
+        <div class="product" role="article">
+          <div class="p-thumb">T</div>
+          <div>
+            <strong>Tarjetas e invitaciones</strong>
+            <div class="small">Invitaciones de boda, cumpleaños o eventos corporativos que luego pueden sembrarse.</div>
+          </div>
+        </div>
+
+        <div class="product" role="article">
+          <div class="p-thumb">M</div>
+          <div>
+            <strong>Material publicitario sostenible</strong>
+            <div class="small">Volantes, folletos y empaques ecológicos para campañas con enfoque verde.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" style="margin-top:22px">
+      <h2>Proceso de elaboración</h2>
+      <p class="small">Nuestro proceso es artesanal, sostenible y con control de calidad para asegurar germinación.</p>
+
+      <div class="card process" style="margin-top:12px">
+        <div class="step"><div class="num">1</div><div><strong>Recolección</strong><div class="small">Recogemos papel usado (instituciones, hogares).</div></div></div>
+        <div class="step"><div class="num">2</div><div><strong>Pulpeado</strong><div class="small">Trituramos el papel y formamos pulpa con agua.</div></div></div>
+        <div class="step"><div class="num">3</div><div><strong>Incorporación de semillas</strong><div class="small">Añadimos semillas seleccionadas (fresa, manzanilla, nativas).</div></div></div>
+        <div class="step"><div class="num">4</div><div><strong>Prensado y secado</strong><div class="small">Moldeamos hojas, prensamos y secamos al aire.</div></div></div>
+        <div class="step"><div class="num">5</div><div><strong>Control de calidad</strong><div class="small">Realizamos pruebas de germinación y resistencia.</div></div></div>
+      </div>
+    </section>
+
+    <!-- Impacto -->
+    <section id="impacto" style="margin-top:22px">
+      <h2>Impacto</h2>
+      <p class="small">Letra Verde combina beneficios ambientales, sociales y económicos.</p>
+      <div class="impact" style="margin-top:12px">
+        <div class="tile">
+          <strong>Ambiental</strong>
+          <p class="small">Reducción de residuos y apoyo a la reforestación; uso de semillas nativas para biodiversidad.</p>
+        </div>
+        <div class="tile">
+          <strong>Social / Educativo</strong>
+          <p class="small">Capacitaciones en escuelas, talleres comunitarios y proyectos PRAE articulados al currículo.</p>
+        </div>
+        <div class="tile">
+          <strong>Económico</strong>
+          <p class="small">Nuevas oportunidades de mercado y producción local que genera empleo y emprendimiento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" style="margin-top:22px">
+      <h2>Galería / Muestras</h2>
+      <p class="small">Muestras de hojas, libretas y prototipos.</p>
+      <div class="gallery" style="margin-top:12px">
+        <div class="photo">Hoja germinable</div>
+        <div class="photo">Cuaderno eco</div>
+        <div class="photo">Tarjeta sembrable</div>
+        <div class="photo">Empaque eco</div>
+        <div class="photo">Proceso: pulpeado</div>
+        <div class="photo">Prueba germinación</div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" style="margin-top:22px">
+      <h2>Contacto</h2>
+      <p class="small">Escríbenos para pedidos, talleres o alianzas.</p>
+
+      <div class="contact-grid" style="margin-top:12px">
+        <div class="contact-card">
+          <h3 style="margin-top:0">Escríbenos</h3>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" required placeholder="Tu nombre"/>
+            <label for="email">Correo</label>
+            <input id="email" name="email" type="email" required placeholder="ejemplo@mail.com"/>
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" required placeholder="Cuéntanos tu necesidad, cantidades o dudas"></textarea>
+            <button class="btn" type="submit">Enviar mensaje</button>
+          </form>
+
+          <div style="margin-top:12px;font-size:14px;color:var(--muted)">
+            <div><strong>Email:</strong> <a href="mailto:letraverd3@gmail.com">letraverd3@gmail.com</a></div>
+            <div><strong>Teléfono / WhatsApp:</strong> <a href="tel:+573127310992">+57 312 7310992</a></div>
+            <div><strong>Instagram:</strong> <a href="https://www.instagram.com/letra_verd3" target="_blank" rel="noopener">instagram.com/letra_verd3</a></div>
+          </div>
+        </div>
+
+        <div class="contact-card" aria-hidden="true">
+          <h3 style="margin-top:0">Información rápida</h3>
+          <p class="small"><strong>Nombre del proyecto:</strong> Letra Verde</p>
+          <p class="small"><strong>Líder:</strong> Isabella Flórez Muñoz</p>
+          <p class="small"><strong>Instituciones:</strong> INTEP, I.E. Mayor de Yumbo</p>
+          <h4 style="margin-bottom:6px;margin-top:10px">Servicios destacados</h4>
+          <ul style="margin:0;padding-left:18px">
+            <li class="small">Venta de hojas germinables y libretas</li>
+            <li class="small">Diseño personalizado e impresión</li>
+            <li class="small">Talleres de producción y educación ambiental</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="font-weight:800;color:#09361f">Letra Verde</div>
+        <div class="muted" style="font-size:13px">Papel germinable • Educación ambiental • Producción sostenible</div>
+      </div>
+      <div class="muted" style="font-size:13px">&copy; <span id="year"></span> Letra Verde — Contacto: <a href="mailto:letraverd3@gmail.com">letraverd3@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // small helpers: smooth scroll + form handling (mailto)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      // open mail client with prefilled content (works on user's device)
+      const subject = encodeURIComponent('Contacto desde web — Letra Verde: ' + name);
+      const body = encodeURIComponent(
+        'Nombre: ' + name + '\\n' +
+        'Correo: ' + email + '\\n\\n' +
+        message + '\\n\\n' +
+        '-- Enviado desde la web de Letra Verde'
+      );
+      window.location.href = 'mailto:letraverd3@gmail.com?subject=' + subject + '&body=' + body;
+    }
+
+    // Accessibility: focus outline for keyboard users
+    (function(){
+      const body = document.body;
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){
+          body.classList.add('show-focus');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+</body>
+</html>
